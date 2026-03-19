@@ -120,7 +120,8 @@ class TicketDispenserTest {
             }
             executor.shutdown();
 
-            // Then
+            // Then: 10 threads x 100 tickets = 1000 total turns issued.
+            // If there are no duplicates, the Set will contain exactly 1000 unique turn numbers.
             assertEquals(threadCount * ticketsPerThread, turnNumbers.size());
         }
     }
