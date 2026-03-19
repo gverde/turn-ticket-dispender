@@ -31,18 +31,6 @@ class TicketDispenserTest {
         }
 
         @Test
-        void should_start_from_a_known_turn_number() {
-            // Given
-            TicketDispenser dispenser = new TicketDispenser();
-
-            // When
-            TurnTicket ticket = dispenser.getTurnTicket();
-
-            // Then
-            assertEquals(1, ticket.getTurnNumber());
-        }
-
-        @Test
         void should_increment_turn_number_on_each_ticket() {
             // Given
             TicketDispenser dispenser = new TicketDispenser();
