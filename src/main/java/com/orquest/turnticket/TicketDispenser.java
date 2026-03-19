@@ -1,8 +1,12 @@
 package com.orquest.turnticket;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class TicketDispenser {
 
+    private static final AtomicInteger counter = new AtomicInteger(0);
+
     public TurnTicket getTurnTicket() {
-        throw new UnsupportedOperationException("Not implemented yet");
+        return new TurnTicket(counter.incrementAndGet());
     }
 }
