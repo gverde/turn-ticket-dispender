@@ -30,6 +30,8 @@ class TicketDispenserTest {
             assertNotNull(ticket);
         }
 
+        // Note: the kata does not require strictly increasing turn numbers,
+        // but we test it to ensure predictable ordering behaviour.
         @Test
         void should_increment_turn_number_on_each_ticket() {
             // Given
@@ -63,6 +65,8 @@ class TicketDispenserTest {
             assertNotEquals(ticketA.getTurnNumber(), ticketB.getTurnNumber());
         }
 
+        // Note: the kata does not require consistent global ordering across dispensers,
+        // but we test it to ensure predictable ordering behaviour.
         @Test
         void should_keep_consistent_order_when_alternating_dispensers() {
             // Given
