@@ -3,6 +3,8 @@ package com.orquest.turnticket;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 class TicketDispenserTest {
 
     @Nested
@@ -10,17 +12,41 @@ class TicketDispenserTest {
 
         @Test
         void should_return_a_ticket() {
-            throw new UnsupportedOperationException("Not implemented yet");
+            // Given
+            TicketDispenser dispenser = new TicketDispenser();
+
+            // When
+            TurnTicket ticket = dispenser.getTurnTicket();
+
+            // Then
+            assertNotNull(ticket);
         }
 
         @Test
         void should_start_from_a_known_turn_number() {
-            throw new UnsupportedOperationException("Not implemented yet");
+            // Given
+            TicketDispenser dispenser = new TicketDispenser();
+
+            // When
+            TurnTicket ticket = dispenser.getTurnTicket();
+
+            // Then
+            assertEquals(1, ticket.getTurnNumber());
         }
 
         @Test
         void should_increment_turn_number_on_each_ticket() {
-            throw new UnsupportedOperationException("Not implemented yet");
+            // Given
+            TicketDispenser dispenser = new TicketDispenser();
+
+            // When
+            TurnTicket first = dispenser.getTurnTicket();
+            TurnTicket second = dispenser.getTurnTicket();
+            TurnTicket third = dispenser.getTurnTicket();
+
+            // Then
+            assertTrue(first.getTurnNumber() < second.getTurnNumber());
+            assertTrue(second.getTurnNumber() < third.getTurnNumber());
         }
     }
 
